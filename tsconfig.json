@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "jsx": "react-jsx",
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "skipLibCheck": true,
+    "paths": { "@ghoul/ui": ["./packages/ui/src/index.tsx"] }
+  },
+  "include": ["packages/*/src", "apps/studio/src", "checks/*.tsx"]
+}

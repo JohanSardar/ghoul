@@ -1,0 +1,273 @@
+* {
+  box-sizing: border-box;
+}
+.studio {
+  min-height: 100dvh;
+  background: var(--gh-bg);
+  color: var(--gh-ink);
+  font:
+    var(--gh-body)/1.5 "Inter Variable",
+    sans-serif;
+}
+header,
+.brand,
+.heading,
+.code > div,
+nav .gh-button {
+  display: flex;
+  align-items: center;
+}
+header,
+.heading,
+.code > div {
+  justify-content: space-between;
+}
+header {
+  height: 72px;
+  padding: 0 4vw;
+  background: var(--gh-surface);
+  border-bottom: 1px solid var(--gh-line);
+}
+.brand {
+  font-weight: 730;
+  letter-spacing: -0.06em;
+  font-size: 21px;
+  gap: var(--gh-s);
+}
+.brand span {
+  color: var(--gh-muted);
+  font-weight: 420;
+  letter-spacing: -0.04em;
+}
+.layout {
+  max-width: 1220px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 185px minmax(0, 1fr);
+  gap: 5vw;
+  padding: clamp(36px, 7vh, 86px) 4vw;
+}
+nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gh-xs);
+}
+.eyebrow {
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gh-muted);
+}
+nav .eyebrow {
+  padding: var(--gh-m);
+}
+nav .gh-button {
+  justify-content: flex-start;
+  gap: var(--gh-m);
+  color: var(--gh-muted);
+  padding-inline: var(--gh-m);
+}
+nav .gh-button[aria-current] {
+  color: var(--gh-accent);
+  background: var(--gh-tint);
+}
+nav .gh-button svg:nth-child(2) {
+  margin-left: auto;
+}
+.heading {
+  gap: var(--gh-l);
+  margin-bottom: 28px;
+}
+h1,
+p,
+pre {
+  margin: 0;
+}
+h1 {
+  font-size: 36px;
+  letter-spacing: -0.055em;
+  line-height: 1.25;
+  font-weight: 650;
+}
+p {
+  margin-top: var(--gh-s);
+  color: var(--gh-muted);
+}
+.workbench,
+.code {
+  background: var(--gh-surface);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.workbench {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+}
+.canvas {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 350px;
+  padding: 60px var(--gh-xl);
+  background-image: radial-gradient(var(--gh-dots) 0.85px, transparent 1px);
+  background-size: 16px 16px;
+  overflow-wrap: anywhere;
+}
+.canvas .eyebrow {
+  position: absolute;
+  top: 20px;
+  left: var(--gh-xl);
+}
+.canvas > .gh-field {
+  width: min(100%, 260px);
+}
+.anchor[data-position="start"] {
+  justify-self: start;
+  align-self: start;
+}
+.anchor[data-position="end"] {
+  justify-self: end;
+  align-self: end;
+}
+.feedback {
+  position: absolute;
+  bottom: var(--gh-xl);
+  color: var(--gh-muted);
+  font-size: var(--gh-sm);
+}
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: var(--gh-xl);
+  border-left: 1px solid var(--gh-line);
+}
+.option > span,
+.controls .gh-field {
+  font-size: 13px;
+  font-weight: 550;
+}
+.controls input {
+  font-size: var(--gh-body);
+  font-weight: 400;
+}
+.option div {
+  margin-top: var(--gh-s);
+  display: flex;
+  border-radius: 10px;
+  background: var(--gh-soft);
+  padding: 3px;
+}
+.option .gh-button {
+  flex: 1;
+  padding-inline: var(--gh-xs);
+  color: var(--gh-muted);
+}
+.option .gh-button[aria-pressed="true"] {
+  background: var(--gh-surface);
+  color: var(--gh-ink);
+  border-color: var(--gh-line);
+}
+.code {
+  margin-top: var(--gh-xl);
+}
+.code > div {
+  padding: var(--gh-m) var(--gh-l) var(--gh-m) var(--gh-xl);
+  border-bottom: 1px solid var(--gh-line);
+}
+pre {
+  padding: var(--gh-xl);
+  font:
+    13px/1.7 ui-monospace,
+    monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 970px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    padding-top: var(--gh-xl);
+  }
+  nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  nav .eyebrow,
+  nav svg:nth-child(2) {
+    display: none;
+  }
+}
+@media (max-width: 650px) {
+  .workbench {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .canvas {
+    min-height: 210px;
+  }
+  .controls {
+    border: 0;
+    border-top: 1px solid var(--gh-line);
+    gap: var(--gh-l);
+    padding: 20px;
+  }
+  header {
+    height: 60px;
+  }
+  h1 {
+    font-size: 30px;
+  }
+  nav .gh-button {
+    gap: var(--gh-xs);
+    padding-inline: var(--gh-s);
+    font-size: 13px;
+  }
+  .layout {
+    gap: var(--gh-xl);
+  }
+  .heading {
+    margin-bottom: var(--gh-l);
+  }
+  pre {
+    font-size: var(--gh-sm);
+    padding: var(--gh-l);
+  }
+}
+.example-frame {
+  display: flex;
+  min-height: 240px;
+  overflow: hidden;
+}
+.example-frame aside {
+  flex: none;
+  position: relative;
+  background: var(--gh-soft);
+  padding: var(--gh-m);
+}
+.example-frame aside .gh-divider {
+  right: -4px;
+}
+.example-frame section {
+  flex: 1;
+  min-width: 0;
+  padding: var(--gh-m);
+}
+.example-frame textarea {
+  display: block;
+  margin-top: var(--gh-m);
+  width: 100%;
+  height: 140px;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  padding: var(--gh-s);
+  border: 1px solid var(--gh-edge);
+  border-radius: var(--gh-radius);
+  resize: vertical;
+}
+.search-card {
+  align-self: start;
+  width: min(100%, 440px);
+  padding: var(--gh-m) var(--gh-m) var(--gh-xs);
+}

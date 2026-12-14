@@ -1,0 +1,29 @@
+{
+  "name": "ghoul-workspace",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "vite apps/studio",
+    "build": "npm run build -w @ghoul/ui && vite build apps/studio",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint apps packages --max-warnings 0 && npm run lint:css",
+    "lint:css": "npm run build -w @ghoul/checks && node packages/checks/dist/css.js packages/ui/src apps/studio/src",
+    "check": "npm run build && npm run typecheck && npm run lint && npm test",
+    "test": "node --test checks/*.test.js"
+  },
+  "devDependencies": {
+    "@ghoul/checks": "0.3.2",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^10.17.0",
+    "prettier": "^3.10.2",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.75.0",
+    "vite": "^8.4.2"
+  }
+}

@@ -1,0 +1,700 @@
+:root,
+[data-ghoul="light"] {
+  color-scheme: light;
+  --gh-bg: #fafaf9;
+  --gh-surface: #fff;
+  --gh-ink: #222225;
+  --gh-muted: #68676e;
+  /* An off switch track: 3:1 against surfaces, with a white knob on it. */
+  --gh-track: #68676e;
+  --gh-line: #e5e4e6;
+  --gh-edge: #c8c7cb;
+  --gh-soft: #f0eff1;
+  --gh-action: #29282f;
+  --gh-on-action: #fff;
+  --gh-accent: #6344ba;
+  --gh-tint: #eee9ff;
+  --gh-dots: #dcdbe1;
+  --gh-scrim: rgb(24 23 28 / 0.32);
+  --gh-raise:
+    0 1px 2px rgb(24 23 28 / 0.06), 0 8px 24px -4px rgb(24 23 28 / 0.16);
+  --gh-radius: 8px;
+  --gh-radius-large: 12px;
+  --gh-fast: 130ms;
+  /* A neutral wash sits under the content, preserving each control's own color. */
+  --gh-focus-fill: inset 0 0 0 100vmax rgb(0 0 0 / 0.12);
+  --gh-focus-ink: #555;
+  --gh-body: 14px;
+  --gh-sm: 12px;
+  --gh-xs: 4px;
+  --gh-s: 8px;
+  --gh-m: 12px;
+  --gh-l: 16px;
+  --gh-xl: 24px;
+}
+[data-ghoul="dark"] {
+  color-scheme: dark;
+  --gh-focus-fill: inset 0 0 0 100vmax rgb(255 255 255 / 0.16);
+  --gh-focus-ink: #bbb;
+  --gh-bg: #161619;
+  --gh-surface: #1e1e22;
+  --gh-ink: #f5f4f7;
+  --gh-muted: #b0aeb9;
+  --gh-track: #6e6d76;
+  --gh-line: #333338;
+  --gh-edge: #505057;
+  --gh-soft: #2b2b31;
+  --gh-action: #f0eff6;
+  --gh-on-action: #242329;
+  --gh-accent: #bea9ff;
+  --gh-tint: #35294c;
+  --gh-dots: #38383f;
+  --gh-scrim: rgb(0 0 0 / 0.56);
+  --gh-raise: 0 1px 2px rgb(0 0 0 / 0.3), 0 10px 28px -4px rgb(0 0 0 / 0.5);
+}
+/* Resolve the ink at each theme boundary, including a dark app in a light document. */
+:root,
+[data-ghoul] {
+  --gh-focus-field: inset 0 -2px var(--gh-focus-ink);
+}
+.gh-button,
+.gh-field,
+.gh-switch {
+  font: inherit;
+  font-size: var(--gh-body);
+  font-weight: 500;
+  color: var(--gh-ink);
+}
+:is(.gh-button, .gh-field input) {
+  --height: 36px;
+  --pad: var(--gh-l);
+  box-sizing: border-box;
+  min-height: var(--height);
+  max-width: 100%;
+  border: 1px solid var(--gh-edge);
+  border-radius: var(--gh-radius);
+  padding: var(--gh-xs) var(--pad);
+  transition:
+    background-color var(--gh-fast),
+    border-color var(--gh-fast),
+    opacity var(--gh-fast);
+}
+:is(.gh-button, .gh-field input)[data-size="small"] {
+  --height: 30px;
+  --pad: var(--gh-m);
+  font-size: var(--gh-sm);
+}
+:is(.gh-button, .gh-field input)[data-size="large"] {
+  --height: 44px;
+  --pad: var(--gh-xl);
+  font-size: 16px;
+}
+.gh-button {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gh-s);
+  cursor: pointer;
+  overflow-wrap: anywhere;
+  background: transparent;
+}
+.gh-button svg {
+  flex-shrink: 0;
+}
+/* A menu trigger shows a name or value: shrink to whole words, not letters. */
+.gh-button[aria-haspopup]:not([data-icon]) {
+  overflow-wrap: break-word;
+}
+.gh-button[data-icon] {
+  padding: 0;
+  width: var(--height);
+  flex-shrink: 0;
+}
+.gh-button[data-variant="solid"] {
+  font-weight: 550;
+  background: var(--gh-action);
+  color: var(--gh-on-action);
+  border-color: transparent;
+}
+/* Keep secondary commands on the row. A menu value can still look like a field. */
+.gh-button[data-variant="quiet"],
+.gh-button[data-variant="outline"]:not([aria-haspopup]):has(> svg) {
+  border-color: transparent;
+}
+:where(
+    .gh-button:not(
+      [data-variant="solid"],
+      [data-icon],
+      [aria-haspopup],
+      [aria-pressed]
+    )
+  )
+  > svg:where([stroke="currentColor"]) {
+  color: var(--gh-muted);
+}
+.gh-button:where(:hover:enabled, [aria-expanded="true"]):is(
+    [data-variant="quiet"],
+    [data-variant="outline"]
+  ) {
+  background: var(--gh-soft);
+}
+.gh-button[data-variant="solid"]:hover:enabled {
+  background: color-mix(in srgb, var(--gh-action), var(--gh-bg) 14%);
+}
+.gh-button:active:enabled {
+  opacity: 0.76;
+}
+.gh-field {
+  display: grid;
+  gap: var(--gh-s);
+  min-width: 0;
+}
+.gh-field input {
+  width: 100%;
+  background: var(--gh-surface);
+  color: inherit;
+  font: inherit;
+  font-weight: 400;
+}
+.gh-field input::placeholder {
+  color: var(--gh-muted);
+}
+.gh-switch {
+  display: inline-flex;
+  gap: var(--gh-s);
+  align-items: center;
+  cursor: pointer;
+}
+.gh-switch input {
+  appearance: none;
+  background: var(--gh-track);
+  margin: 0;
+  width: 34px;
+  height: 20px;
+  border-radius: 20px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background var(--gh-fast);
+}
+.gh-switch input:checked {
+  background: var(--gh-accent);
+}
+.gh-switch input:before {
+  content: "";
+  display: block;
+  background: white;
+  width: 14px;
+  height: 14px;
+  margin: 3px;
+  border-radius: 50%;
+  transition: transform var(--gh-fast);
+}
+.gh-switch input:checked:before {
+  background: var(--gh-on-accent, var(--gh-on-action));
+  transform: translateX(14px);
+}
+.gh-switch:dir(rtl) input:checked:before {
+  transform: translateX(-14px);
+}
+.gh-button:focus-visible,
+.gh-search-clear:focus-visible {
+  outline: none;
+  box-shadow: var(--gh-focus-fill);
+}
+.gh-button[data-variant="solid"]:focus-visible {
+  box-shadow: inset 0 0 0 100vmax
+    light-dark(rgb(255 255 255 / 0.19), rgb(0 0 0 / 0.2));
+}
+.gh-switch input:focus-visible {
+  outline: none;
+  box-shadow: 0 4px 0 -1px var(--gh-focus-ink);
+}
+.gh-field input:focus-visible {
+  outline: none;
+  box-shadow: var(--gh-focus-field);
+}
+.gh-button:disabled,
+.gh-field:has(:disabled),
+.gh-switch:has(:disabled) {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.gh-switch input:disabled {
+  cursor: not-allowed;
+}
+.gh-divider {
+  position: absolute;
+  inset-block: 3px;
+  width: 8px;
+  cursor: col-resize;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  z-index: 8;
+}
+.gh-divider:is(:hover, :active, :focus-visible)::after {
+  content: "";
+  display: block;
+  height: 100%;
+  width: 2px;
+  margin: auto;
+  background: var(--gh-focus-ink);
+  border-radius: var(--gh-xs);
+}
+@media (forced-colors: active) {
+  .gh-divider:focus-visible::after {
+    background: Highlight;
+  }
+}
+.gh-dialog {
+  --inset: var(--gh-xl);
+  box-sizing: border-box;
+  width: min(440px, 100% - 2 * var(--gh-l));
+  max-width: none;
+  max-height: calc(100dvh - 2 * var(--gh-l) - var(--gh-window-top, 0px));
+  inset-block-start: var(--gh-window-top, 0px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--gh-line);
+  border-radius: var(--gh-radius-large);
+  background: var(--gh-surface);
+  color: var(--gh-ink);
+  box-shadow: var(--gh-raise);
+  font-size: var(--gh-body);
+  line-height: 1.5;
+  overflow: hidden;
+  transition:
+    opacity var(--gh-fast) ease-out,
+    transform var(--gh-fast) ease-out,
+    overlay var(--gh-fast) allow-discrete,
+    display var(--gh-fast) allow-discrete;
+}
+.gh-dialog[open] {
+  display: flex;
+}
+.gh-dialog:not([open]) {
+  opacity: 0;
+  transform: scale(0.98);
+}
+.gh-dialog::backdrop {
+  background: var(--gh-scrim, rgb(0 0 0 / 0.4));
+  transition:
+    opacity var(--gh-fast) ease-out,
+    overlay var(--gh-fast) allow-discrete,
+    display var(--gh-fast) allow-discrete;
+}
+.gh-dialog:not([open])::backdrop {
+  opacity: 0;
+}
+@starting-style {
+  .gh-dialog[open] {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+  .gh-dialog[open]::backdrop {
+    opacity: 0;
+  }
+}
+.gh-dialog-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+.gh-dialog h2 {
+  margin: 0;
+  padding: var(--gh-l) var(--inset) 0;
+  padding-inline-end: calc(var(--gh-m) + 30px + var(--gh-s));
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+.gh-dialog .gh-button[data-dismiss] {
+  position: absolute;
+  top: var(--gh-m);
+  inset-inline-end: var(--gh-m);
+  color: var(--gh-muted);
+}
+.gh-dialog-body {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: var(--gh-m) var(--inset) var(--inset);
+  overflow-wrap: anywhere;
+}
+.gh-dialog-body:focus-visible {
+  outline: none;
+  box-shadow: inset 3px 0 var(--gh-focus-ink);
+}
+/* The modal is already the active surface when review starts at the top. */
+.gh-dialog-body[tabindex="-1"]:focus-visible {
+  box-shadow: none;
+}
+.gh-dialog-body > :first-child:not(dialog) {
+  margin-top: 0;
+}
+.gh-dialog-body > :last-child:not(dialog) {
+  margin-bottom: 0;
+}
+.gh-dialog-body > footer:last-child {
+  position: sticky;
+  bottom: calc(-1 * var(--inset));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--gh-s);
+  margin: var(--gh-s) calc(-1 * var(--inset)) calc(-1 * var(--inset));
+  padding: var(--gh-m) var(--inset) var(--inset);
+  background: var(--gh-surface);
+}
+@media (max-width: 480px) {
+  .gh-dialog {
+    --inset: var(--gh-l);
+  }
+}
+.gh-menu,
+.gh-popover {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  box-sizing: border-box;
+  /* The anchored position must not change the width we measured. */
+  width: max-content;
+  min-width: min(180px, 100vw - 16px);
+  max-width: min(320px, 100vw - 16px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scroll-padding: var(--gh-xs);
+  padding: var(--gh-xs);
+  border: 1px solid var(--gh-line);
+  border-radius: var(--gh-radius-large);
+  background: var(--gh-surface);
+  color: var(--gh-ink);
+  box-shadow: var(--gh-raise);
+  font-size: var(--gh-body);
+  line-height: 1.4;
+  transition:
+    opacity var(--gh-fast) ease-out,
+    transform var(--gh-fast) ease-out;
+}
+.gh-popover:empty {
+  visibility: hidden;
+}
+.gh-popover {
+  width: min(312px, 100vw - 16px);
+  max-width: none;
+  min-width: 0;
+  text-align: start;
+  white-space: normal;
+  padding: var(--gh-s);
+}
+.gh-popover:popover-open {
+  display: flex;
+  flex-direction: column;
+}
+.gh-popover > .gh-search {
+  min-height: 0;
+  --search-max: min(246px, 42dvh);
+}
+.gh-popover > footer {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: end;
+  padding-top: var(--gh-s);
+}
+@starting-style {
+  .gh-menu:popover-open,
+  .gh-popover:popover-open {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+.gh-menu hr {
+  height: 1px;
+  border: 0;
+  margin: var(--gh-xs) var(--gh-xs);
+  background: var(--gh-line);
+}
+.gh-menu [data-slot="detail"] {
+  color: var(--gh-muted);
+  text-align: end;
+  max-width: 46%;
+  overflow-wrap: anywhere;
+  font-size: var(--gh-sm);
+}
+.gh-menu [aria-haspopup] > svg,
+.gh-menu-back svg {
+  flex-shrink: 0;
+  color: var(--gh-muted);
+}
+.gh-menu-back:dir(rtl) svg,
+.gh-menu [aria-haspopup]:dir(rtl) > svg {
+  transform: scaleX(-1);
+}
+.gh-menu .gh-menu-back,
+.gh-popover .gh-menu-back {
+  flex: none;
+  color: var(--gh-muted);
+  font-size: var(--gh-sm);
+  border-bottom: 1px solid var(--gh-line);
+  border-radius: 0;
+  margin-bottom: var(--gh-xs);
+}
+.gh-menu [role^="menuitem"],
+.gh-menu-back {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--gh-s);
+  width: 100%;
+  min-height: 32px;
+  margin: 0;
+  padding: var(--gh-xs) var(--gh-s);
+  border: 0;
+  border-radius: var(--gh-radius);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.gh-menu [role^="menuitem"]:focus,
+.gh-menu-back:is(:hover, :focus-visible) {
+  background: var(--gh-soft);
+}
+.gh-menu [aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.gh-menu [data-slot="icon"] {
+  display: flex;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  color: var(--gh-muted);
+}
+.gh-menu [role^="menuitem"]:focus [data-slot="icon"] {
+  color: var(--gh-ink);
+}
+.gh-menu [data-slot="icon"] > svg {
+  width: 16px;
+  height: 16px;
+}
+.gh-menu [data-slot="label"],
+.gh-popover .gh-menu-back [data-slot="label"] {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.gh-menu [data-slot="description"] {
+  display: block;
+  color: var(--gh-muted);
+  font-size: var(--gh-sm);
+  font-weight: normal;
+}
+.gh-menu kbd {
+  margin-inline-start: var(--gh-l);
+  font: inherit;
+  font-size: var(--gh-sm);
+  color: var(--gh-muted);
+  white-space: nowrap;
+}
+@media (pointer: coarse) {
+  .gh-menu [role^="menuitem"],
+  .gh-menu-back {
+    min-height: 44px;
+  }
+}
+/* Anchor the field for a full list and grow or shrink below it. */
+.gh-dialog:has(> .gh-dialog-panel > .gh-dialog-body > .gh-search) {
+  --search-top: max(var(--gh-l), calc((100dvh - var(--search-max)) / 2 - 5rem));
+  margin-block-start: var(--search-top);
+  max-height: calc(100dvh - var(--search-top) - var(--gh-l));
+}
+.gh-dialog,
+.gh-search {
+  --search-max: min(420px, 54dvh);
+}
+.gh-search {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  color: var(--gh-ink);
+  font-size: var(--gh-body);
+  line-height: 1.4;
+}
+.gh-search-field {
+  display: flex;
+  align-items: center;
+  gap: var(--gh-s);
+  min-height: 40px;
+  padding-inline: var(--gh-xs) 0;
+  border-bottom: 1px solid var(--gh-line);
+  color: var(--gh-muted);
+  transition:
+    border-color var(--gh-fast),
+    box-shadow var(--gh-fast);
+}
+.gh-search-field > svg {
+  flex-shrink: 0;
+}
+.gh-search-field:focus-within {
+  border-color: var(--gh-focus-ink);
+  box-shadow: 0 1px 0 var(--gh-focus-ink);
+}
+.gh-search-field input {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--gh-ink);
+  font: inherit;
+  text-overflow: ellipsis;
+}
+.gh-search-field input::placeholder {
+  color: var(--gh-muted);
+}
+.gh-search-clear {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--gh-radius);
+  background: transparent;
+  color: var(--gh-muted);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.gh-search-clear:hover {
+  background: var(--gh-soft);
+  color: var(--gh-ink);
+}
+.gh-search-list {
+  box-sizing: border-box;
+  position: relative;
+  max-height: var(--search-max);
+  margin-top: var(--gh-s);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: var(--gh-xs);
+  padding-block: var(--gh-xs);
+}
+.gh-search [role="option"] {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--gh-s);
+  min-height: 34px;
+  padding: var(--gh-xs) var(--gh-s);
+  border-radius: var(--gh-radius);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.gh-search [role="option"][data-active] {
+  background: var(--gh-soft);
+}
+.gh-search [data-slot="icon"] {
+  display: flex;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  color: var(--gh-muted);
+}
+.gh-search [data-slot="icon"] > svg {
+  width: 16px;
+  height: 16px;
+}
+.gh-search [data-active] [data-slot="icon"] {
+  color: var(--gh-ink);
+}
+.gh-search [data-slot="label"] {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.gh-search [aria-selected="true"] [data-slot="label"] {
+  font-weight: 550;
+}
+.gh-search [data-slot="detail"] {
+  max-width: 45%;
+  color: var(--gh-muted);
+  font-size: var(--gh-sm);
+  text-align: end;
+  overflow-wrap: anywhere;
+}
+:is(.gh-search, .gh-menu) [data-slot="check"] {
+  flex-shrink: 0;
+  color: var(--gh-accent);
+}
+.gh-search-empty {
+  padding: var(--gh-l) var(--gh-s);
+  color: var(--gh-muted);
+}
+.gh-search-empty:empty {
+  display: none;
+}
+@media (pointer: coarse) {
+  .gh-search [role="option"] {
+    min-height: 44px;
+  }
+  .gh-search-field input {
+    height: 44px;
+    font-size: 16px;
+  }
+  .gh-search-clear {
+    width: 44px;
+    height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(
+    .gh-dialog,
+    .gh-menu,
+    .gh-popover,
+    .gh-button,
+    .gh-field input,
+    .gh-switch input,
+    .gh-search-field
+  ),
+  .gh-dialog::backdrop,
+  .gh-switch input:before {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  :is(
+    .gh-button,
+    .gh-field input,
+    .gh-switch input,
+    .gh-search-clear,
+    .gh-dialog-body
+  ):focus-visible,
+  .gh-search-field:focus-within,
+  :is(.gh-menu [role^="menuitem"]:focus, .gh-search [data-active]) {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+  .gh-switch input {
+    appearance: auto;
+  }
+  .gh-switch input:before {
+    display: none;
+  }
+}
